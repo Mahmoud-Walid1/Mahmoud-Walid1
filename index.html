@@ -3,22 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mahmoud Walid | Founder of Tafra & Akeel &bull; AI-Native Engineer</title>
-  <meta name="description" content="Portfolio of Mahmoud Walid (Mahmoud-Walid1) — Founder of Tafra & Akeel, Vibe Coder & AI-Native Engineer building high-performance systems.">
-  <meta property="og:title" content="Mahmoud Walid | Founder & AI-Native Engineer">
-  <meta property="og:description" content="Explore founded ventures (Tafra & Akeel), open-source production systems, and engineering architecture by Mahmoud Walid.">
+  <title>Mahmoud Walid | Software Engineer &amp; Founder of Tafra &amp; Akeel</title>
+  <meta name="description" content="Portfolio of Mahmoud Walid — Software Engineer and Founder of Tafra (bytafra.com) and Akeel. Building fast web platforms, AI workflows, and computer vision systems.">
+  <meta property="og:title" content="Mahmoud Walid | Software Engineer &amp; Founder">
+  <meta property="og:description" content="Explore live ventures (Tafra &amp; Akeel), public engineering repositories, and architecture by Mahmoud Walid.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mahmoud-walid1.github.io/Mahmoud-Walid1/">
+  <meta property="og:image" content="https://mahmoud-walid1.github.io/Mahmoud-Walid1/assets/avatar.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://mahmoud-walid1.github.io/Mahmoud-Walid1/assets/avatar.jpg">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
-  <!-- Typography: Space Grotesk & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Design System CSS -->
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/layout.css?v=2.0">
-  <link rel="stylesheet" href="css/components.css?v=2.0">
+  <link rel="stylesheet" href="css/tokens.css?v=3.0">
+  <link rel="stylesheet" href="css/layout.css?v=3.0">
+  <link rel="stylesheet" href="css/components.css?v=3.0">
 
   <style>
     @keyframes spin {
@@ -27,35 +29,47 @@
   </style>
 </head>
 <body>
-  <!-- 60FPS Interactive Cyber Particle Grid -->
   <canvas id="particle-canvas"></canvas>
 
-  <!-- Navigation Header -->
   <header class="site-header">
     <div class="app-container nav-container">
       <a href="#" class="brand-logo" aria-label="Mahmoud Walid Home">
-        <img src="assets/favicon.svg" alt="Cyber Brand Mark">
+        <img src="assets/favicon.svg" alt="Mahmoud Walid Mark">
         <span>MAHMOUD<span class="brand-highlight">.WALID</span></span>
       </a>
 
       <nav aria-label="Primary Navigation">
         <ul class="nav-links">
-          <li><a href="#ventures" class="nav-link">Ventures (Akeel &amp; Tafra)</a></li>
+          <li><a href="#ventures" class="nav-link">Ventures</a></li>
           <li><a href="#projects" class="nav-link">Projects</a></li>
-          <li><a href="#terminal" class="nav-link">Terminal (للمبرمجين فقط)</a></li>
-          <li><a href="#skills" class="nav-link">Superpowers</a></li>
+          <li><a href="#skills" class="nav-link">Stack</a></li>
           <li><a href="contact.html" class="nav-link" style="color: var(--cyan-400);">Contact</a></li>
         </ul>
       </nav>
 
-      <div style="display: flex; align-items: center; gap: var(--space-3);">
+      <div style="display: flex; align-items: center; gap: var(--space-2);">
         <a href="https://github.com/Mahmoud-Walid1" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="height: 38px; padding: 0 14px; font-size: 0.8125rem;">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
           </svg>
           <span>GitHub</span>
         </a>
+
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
       </div>
+    </div>
+
+    <div id="mobile-nav-drawer" class="mobile-nav-drawer">
+      <a href="#ventures" class="mobile-nav-link">Ventures (Tafra &amp; Akeel)</a>
+      <a href="#projects" class="mobile-nav-link">Projects</a>
+      <a href="#skills" class="mobile-nav-link">Engineering Stack</a>
+      <a href="contact.html" class="mobile-nav-link" style="color: var(--cyan-400);">Contact Hub</a>
     </div>
   </header>
 
@@ -63,13 +77,18 @@
     <!-- Hero Section -->
     <section id="about" class="hero-section">
       <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="badge-pulse-emerald"></span>
+          <span>Founder of Tafra &amp; Akeel &bull; Cairo, Egypt</span>
+        </div>
+
         <h1 class="hero-title">
           Hi, I'm <span class="hero-gradient-text">Mahmoud Walid</span>.<br>
-          Systems Architect &amp; Founder.
+          Software Engineer &amp; Founder.
         </h1>
 
         <p class="hero-subtitle">
-          Founder of <strong>Tafra</strong> &amp; <strong>Akeel</strong>. I architect intelligent production software, edge ML systems, and automated platforms using autonomous AI agent workflows and clean architecture.
+          Founder of <a href="https://bytafra.com" target="_blank" rel="noopener noreferrer" class="hero-inline-link">Tafra</a> (live at bytafra.com) and <strong>Akeel</strong>. I build fast web platforms, AI-assisted engineering workflows, and computer vision systems with clean architecture.
         </p>
 
         <div class="hero-actions">
@@ -91,39 +110,32 @@
         </div>
       </div>
 
-      <!-- Personal Developer Showcase Card -->
+      <!-- Hero Portrait Showcase Card -->
       <div class="developer-profile-card">
-        <div class="dev-card-header">
-          <div class="dev-avatar-wrapper">
-            <div class="dev-avatar-ring">
-              <span class="dev-avatar-initials">MW</span>
-            </div>
-            <div class="dev-status-indicator" title="Active & Shipping"></div>
+        <div class="dev-portrait-stage">
+          <img src="assets/avatar.jpg" alt="Mahmoud Walid Portrait" class="dev-portrait-img">
+          <div class="dev-portrait-overlay"></div>
+
+          <div class="dev-live-pill">
+            <span class="dev-live-dot"></span>
+            <span>Active &bull; Cairo, Egypt</span>
           </div>
 
-          <div class="dev-identity">
+          <div class="dev-portrait-caption">
             <h2 class="dev-name">Mahmoud Walid</h2>
-            <span class="dev-title">AI-Native Systems Engineer</span>
-            <span class="dev-location">
-              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-              <span>Cairo, Egypt</span>
-            </span>
+            <span class="dev-title">Software Engineer &bull; Systems Architect</span>
           </div>
         </div>
 
-        <div class="dev-founder-banner">
-          <span class="badge-pulse-amber"></span>
-          <span>Founder of <strong>Tafra</strong> &amp; <strong>Akeel</strong></span>
-        </div>
-
-        <div class="dev-tags-group">
-          <span class="dev-tag">AI Agent Workflows</span>
-          <span class="dev-tag">Clean Architecture</span>
-          <span class="dev-tag">Computer Vision</span>
-          <span class="dev-tag">Fullstack Systems</span>
+        <div class="dev-ventures-row">
+          <a href="https://bytafra.com" target="_blank" rel="noopener noreferrer" class="dev-venture-pill is-live">
+            <span class="badge-pulse-emerald"></span>
+            <span>Tafra &bull; Live</span>
+          </a>
+          <span class="dev-venture-pill is-building">
+            <span class="badge-pulse-amber"></span>
+            <span>Akeel &bull; Building</span>
+          </span>
         </div>
 
         <div class="dev-card-footer">
@@ -144,28 +156,70 @@
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
               <span>Facebook</span>
             </a>
-            <a href="contact.html" class="dev-link-btn highlight" title="Direct Inquiries & Contact Hub">
+            <a href="contact.html" class="dev-link-btn highlight" title="Direct Inquiries &amp; Contact Hub">
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-              <span>Get in Touch &bull; Contact Hub &rarr;</span>
+              <span>Contact Hub &rarr;</span>
             </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Founded Ventures Section (Tafra & Akeel) -->
+    <!-- Founded Ventures Section -->
     <section id="ventures" class="section">
       <div class="section-header">
         <span class="section-tag">// FOUNDED VENTURES</span>
-        <h2 class="section-title">Founded Startups (Under Construction)</h2>
-        <p class="section-subtitle">Core technology platforms founded by Mahmoud Walid &mdash; currently in stealth development &amp; launch engineering.</p>
+        <h2 class="section-title">Products &amp; Ventures</h2>
+        <p class="section-subtitle">Platforms founded and architected by Mahmoud Walid — from live production commerce to stealth food-tech.</p>
       </div>
 
       <div class="ventures-grid">
-        <!-- Venture 1: Akeel -->
+        <!-- Venture 1: Tafra (LIVE) -->
         <article class="venture-card">
-          <div class="venture-media-wrapper">
-            <img src="assets/ventures/akeel.png" alt="Akeel Food Tech Platform Brand Identity" loading="lazy">
+          <div class="venture-media-wrapper stage-dark">
+            <img src="assets/ventures/tafra.png" alt="Tafra Stores Platform Identity" loading="lazy">
+          </div>
+
+          <div class="venture-info">
+            <div class="venture-header">
+              <div>
+                <h3 class="venture-name">Tafra</h3>
+                <span class="venture-role">Founder &amp; Architect &bull; bytafra.com</span>
+              </div>
+              <a href="https://bytafra.com" target="_blank" rel="noopener noreferrer" class="badge-live">
+                <span class="badge-pulse-emerald"></span>
+                <span>Live Production</span>
+              </a>
+            </div>
+
+            <p class="venture-desc">
+              Launch a branded online store in minutes with built-in Cash on Delivery, Vodafone Cash, and InstaPay support, governorate-level shipping rules, coupons, and instant mobile order delivery.
+            </p>
+
+            <div class="venture-tags">
+              <span class="venture-tag">E-Commerce SaaS</span>
+              <span class="venture-tag">Payments &amp; COD</span>
+              <span class="venture-tag">Store Builder</span>
+              <span class="venture-tag">Live at bytafra.com</span>
+            </div>
+
+            <div class="venture-actions">
+              <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">https://bytafra.com</span>
+              <a href="https://bytafra.com" target="_blank" rel="noopener noreferrer" class="venture-live-btn">
+                <span>Visit Tafra</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17 17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Venture 2: Akeel (Building) -->
+        <article class="venture-card">
+          <div class="venture-media-wrapper stage-light">
+            <img src="assets/ventures/akeel.png" alt="Akeel Food Tech Platform Identity" loading="lazy">
           </div>
 
           <div class="venture-info">
@@ -176,50 +230,19 @@
               </div>
               <div class="badge-construction">
                 <span class="badge-pulse-amber"></span>
-                <span>Under Construction &bull; Launching Soon</span>
+                <span>In Stealth &bull; Building</span>
               </div>
             </div>
 
             <p class="venture-desc">
-              A next-generation digital dining and cloud restaurant ecosystem. Designed to streamline food discovery, intelligent order routing, and modern hospitality operations with AI-assisted ordering.
+              Next-generation digital dining and cloud restaurant ecosystem designed to streamline food discovery, smart order routing, and modern hospitality operations.
             </p>
 
             <div class="venture-tags">
               <span class="venture-tag">Food Tech</span>
               <span class="venture-tag">Cloud Commerce</span>
-              <span class="venture-tag">React / Mobile</span>
+              <span class="venture-tag">Smart Routing</span>
               <span class="venture-tag">Stealth Build</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Venture 2: Tafra -->
-        <article class="venture-card">
-          <div class="venture-media-wrapper">
-            <img src="assets/ventures/tafra.png" alt="Tafra Tech Venture Brand Identity" loading="lazy">
-          </div>
-
-          <div class="venture-info">
-            <div class="venture-header">
-              <div>
-                <h3 class="venture-name">Tafra</h3>
-                <span class="venture-role">Founder &amp; Technology Lead</span>
-              </div>
-              <div class="badge-construction">
-                <span class="badge-pulse-amber"></span>
-                <span>Under Construction &bull; In Active R&amp;D</span>
-              </div>
-            </div>
-
-            <p class="venture-desc">
-              Pioneering technology acceleration platform aimed at delivering technological breakthroughs in enterprise digital services, automated systems, and high-velocity product delivery.
-            </p>
-
-            <div class="venture-tags">
-              <span class="venture-tag">Platform Engineering</span>
-              <span class="venture-tag">AI Acceleration</span>
-              <span class="venture-tag">Clean Architecture</span>
-              <span class="venture-tag">High-Impact</span>
             </div>
           </div>
         </article>
@@ -231,14 +254,14 @@
       <div class="section-header" style="display: flex; flex-direction: column; gap: var(--space-2);">
         <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: var(--space-4);">
           <div>
-            <span class="section-tag">// GITHUB AUTO-SYNC ENGINE</span>
+            <span class="section-tag">// GITHUB AUTO-SYNC</span>
             <h2 class="section-title">Public Repositories &amp; Open Source</h2>
-            <p class="section-subtitle">Synced dynamically via GitHub REST API with real-time star and fork telemetry.</p>
+            <p class="section-subtitle">Synced dynamically via GitHub REST API with live demo links and local caching.</p>
           </div>
 
           <div style="display: flex; align-items: center; gap: var(--space-3);">
-            <span id="cache-status" style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--slate-500);">Connecting to API...</span>
-            <button id="sync-repos-btn" class="btn btn-secondary" title="Force Refresh GitHub Cache" style="height: 36px; padding: 0 12px; font-size: 0.75rem;">
+            <span id="cache-status" style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--slate-500);">Connecting...</span>
+            <button id="sync-repos-btn" class="btn btn-secondary" title="Refresh GitHub Repositories" style="height: 36px; padding: 0 12px; font-size: 0.75rem;">
               <svg class="sync-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
               </svg>
@@ -248,7 +271,6 @@
         </div>
       </div>
 
-      <!-- Search & Category Filters -->
       <div class="controls-bar">
         <div class="search-input-wrapper">
           <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -260,6 +282,7 @@
 
         <div class="filter-chips">
           <button class="filter-chip active" data-filter="All">All Projects</button>
+          <button class="filter-chip" data-filter="TypeScript">TypeScript</button>
           <button class="filter-chip" data-filter="JavaScript">JavaScript</button>
           <button class="filter-chip" data-filter="Python">Python</button>
           <button class="filter-chip" data-filter="HTML/CSS">HTML / CSS</button>
@@ -270,94 +293,40 @@
         <span id="repos-count" style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--slate-400);">Loading repositories...</span>
       </div>
 
-      <!-- Repositories Grid Container -->
-      <div id="repos-container" class="repos-grid">
-        <!-- Rendered dynamically by js/ui.js -->
-      </div>
+      <div id="repos-container" class="repos-grid"></div>
     </section>
 
-    <!-- Cyber Terminal Section -->
-    <section id="terminal" class="section">
-      <div class="section-header">
-        <div style="display: inline-flex; align-items: center; gap: var(--space-2); padding: 4px 12px; border-radius: var(--radius-full); background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.3); color: #f87171; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; margin-bottom: var(--space-2);">
-          <span style="width: 7px; height: 7px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 8px #ef4444;"></span>
-          <span>للمبرمجين فقط &bull; FOR DEVELOPERS ONLY</span>
-        </div>
-        <br>
-        <span class="section-tag">// INTERACTIVE SHELL &bull; واجهة الأوامر البرمجية</span>
-        <h2 class="section-title">Cyber Terminal Emulator (للمبرمجين فقط)</h2>
-        <p class="section-subtitle">منطقة مخصصة للمطورين والمهندسين — اكتب الأوامر مثل <code style="color: var(--cyan-300);">help</code> أو <code style="color: var(--cyan-300);">skills</code> للتحكم واستكشاف النظام.</p>
-      </div>
-
-      <div id="cyber-terminal" class="terminal-window">
-        <div class="terminal-header">
-          <div class="terminal-dots">
-            <span class="terminal-dot dot-red"></span>
-            <span class="terminal-dot dot-yellow"></span>
-            <span class="terminal-dot dot-green"></span>
-          </div>
-          <span class="terminal-title">mahmoud@vibe-station: ~ (zsh)</span>
-          <span style="font-size: 0.6875rem; color: var(--cyan-400);">ONLINE</span>
-        </div>
-
-        <div class="terminal-body">
-          <div class="terminal-line terminal-system">
-            [SYSTEM BOOT SUCCESSFUL] Vibe Coder v2.4 initialized. Connected to GitHub @Mahmoud-Walid1.
-          </div>
-          <div class="terminal-line terminal-system">
-            Type <span class="terminal-highlight">help</span> to explore available commands (or try <span class="terminal-highlight">vibe</span>, <span class="terminal-highlight">skills</span>, <span class="terminal-highlight">bot</span>, <span class="terminal-highlight">matrix</span>).
-          </div>
-          <div class="terminal-line">
-            <span class="terminal-prompt">user@mahmoud:~$</span> <span class="terminal-output">welcome</span>
-          </div>
-          <div class="terminal-line terminal-output">
-            Welcome to the AI-Native Engineering Workspace! Feel free to enter any command below.
-          </div>
-        </div>
-
-        <div class="terminal-header" style="background: rgba(14, 20, 36, 0.95); border-top: 1px solid var(--border-subtle); border-bottom: none; height: 46px;">
-          <div class="terminal-input-row" style="width: 100%; margin: 0;">
-            <span class="terminal-prompt">user@mahmoud:~$</span>
-            <input type="text" class="terminal-input" placeholder="Type a command (e.g. 'vibe', 'skills', 'bot') and press Enter..." autofocus>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Skills & Superpowers Section -->
+    <!-- Engineering Stack Section -->
     <section id="skills" class="section">
       <div class="section-header">
-        <span class="section-tag">// CAPABILITIES MATRIX</span>
-        <h2 class="section-title">Engineering Superpowers</h2>
-        <p class="section-subtitle">The tools, frameworks, and AI workflows I leverage to build scalable systems.</p>
+        <span class="section-tag">// CORE CAPABILITIES</span>
+        <h2 class="section-title">Engineering Stack</h2>
+        <p class="section-subtitle">Tools, frameworks, and AI workflows used across production ventures and open-source systems.</p>
       </div>
 
-      <div id="skills-container" style="display: grid; grid-template-columns: 1fr; gap: var(--space-4);">
-        <!-- Rendered dynamically by js/main.js -->
-      </div>
+      <div id="skills-container"></div>
     </section>
   </main>
 
-  <!-- Footer -->
   <footer class="site-footer">
     <div class="app-container footer-inner">
       <div>
         <a href="#" class="brand-logo" style="margin-bottom: var(--space-2);">
-          <img src="assets/favicon.svg" alt="Cyber Brand Mark">
+          <img src="assets/favicon.svg" alt="Mahmoud Walid Mark">
           <span>MAHMOUD<span class="brand-highlight">.WALID</span></span>
         </a>
-        <p class="footer-meta">Founder of Tafra &amp; Akeel &bull; AI-Native Engineer &bull; Built with Clean Architecture &amp; Design Tokens.</p>
+        <p class="footer-meta">Founder of Tafra &amp; Akeel &bull; Software Engineer &bull; Clean Architecture</p>
       </div>
 
       <div style="display: flex; align-items: center; gap: var(--space-3);">
+        <a href="https://bytafra.com" target="_blank" rel="noopener noreferrer" class="btn-icon" aria-label="Tafra Live" title="Tafra (bytafra.com)">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </a>
         <a href="https://wa.me/201207384245" target="_blank" rel="noopener noreferrer" class="btn-icon" aria-label="WhatsApp" title="WhatsApp">
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"></path><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"></path></svg>
         </a>
         <a href="https://www.linkedin.com/in/mahmoud-walid-/" target="_blank" rel="noopener noreferrer" class="btn-icon" aria-label="LinkedIn" title="LinkedIn">
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-        </a>
-        <a href="https://www.facebook.com/MaHmOuD.WaliD.Abd.elkhalek/" target="_blank" rel="noopener noreferrer" class="btn-icon" aria-label="Facebook" title="Facebook">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
         </a>
         <a href="https://github.com/Mahmoud-Walid1" target="_blank" rel="noopener noreferrer" class="btn-icon" aria-label="GitHub Profile" title="GitHub">
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
@@ -372,7 +341,6 @@
     </div>
   </footer>
 
-  <!-- Module Entrypoint -->
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

@@ -1,9 +1,16 @@
 /**
  * UI Renderer & Interaction Engine
- * Repository cards rendering, debounced instant search, filter chips, and skeletons.
+ * Renders repository cards (with Live Demo links), Bento skills grid, skeletons, and search debounce.
  */
 
 import { LANGUAGE_COLORS } from './github.js';
+
+const SKILL_ICONS = {
+  cpu: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/>',
+  layout: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/>',
+  server: '<rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/>',
+  eye: '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+};
 
 export function renderRepositories(repos, containerId = 'repos-container') {
   const container = document.getElementById(containerId);
@@ -24,14 +31,24 @@ export function renderRepositories(repos, containerId = 'repos-container') {
   }
 
   container.innerHTML = repos
-    .map((repo) => {
+    .map((repo, idx) => {
       const langColor = LANGUAGE_COLORS[repo.language] || LANGUAGE_COLORS.Other;
+      const delayMs = Math.min(idx * 40, 240);
+      const demoHtml = repo.homepage
+        ? `<a href="${escapeHtml(repo.homepage)}" target="_blank" rel="noopener noreferrer" class="repo-demo-link" title="Open Live Demo">
+            <span>Live</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 17 17 7"></path>
+              <path d="M7 7h10v10"></path>
+            </svg>
+          </a>`
+        : '';
 
       return `
-      <article class="repo-card">
+      <article class="repo-card" style="animation-delay: ${delayMs}ms;">
         <div class="repo-header">
-          <a href="${repo.url}" target="_blank" rel="noopener noreferrer" class="repo-name">
-            ${escapeHtml(repo.name)}
+          <a href="${escapeHtml(repo.url)}" target="_blank" rel="noopener noreferrer" class="repo-name">
+            ${escapeHtml(repo.displayTitle || repo.name)}
           </a>
           <span class="repo-lang-badge">
             <span class="repo-lang-dot" style="background-color: ${langColor};"></span>
@@ -39,9 +56,7 @@ export function renderRepositories(repos, containerId = 'repos-container') {
           </span>
         </div>
 
-        <p class="repo-desc">
-          ${escapeHtml(repo.description)}
-        </p>
+        <p class="repo-desc">${escapeHtml(repo.description)}</p>
 
         <div class="repo-meta">
           <div class="repo-stats">
@@ -62,17 +77,39 @@ export function renderRepositories(repos, containerId = 'repos-container') {
             </span>
           </div>
 
-          <div>
-            <span style="color: var(--slate-500); font-family: var(--font-mono); font-size: 0.6875rem; display: inline-flex; align-items: center; gap: 4px;">
-              <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polyline points="12 6 12 12 16 14"></polyline>
-              </svg>
-              <span>Updated ${repo.updatedAt}</span>
-            </span>
+          <div class="repo-footer-right">
+            ${demoHtml}
+            <span style="color: var(--slate-500); font-family: var(--font-mono); font-size: 0.6875rem;">${escapeHtml(repo.updatedAt)}</span>
           </div>
         </div>
       </article>
+    `;
+    })
+    .join('');
+}
+
+export function renderSkillsBento(skills, containerId = 'skills-container') {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+
+  container.classList.add('skills-bento-grid');
+  container.innerHTML = skills
+    .map((group) => {
+      const iconSvg = SKILL_ICONS[group.icon] || SKILL_ICONS.cpu;
+      return `
+      <div class="skill-bento-card">
+        <div class="skill-card-head">
+          <div class="skill-icon-box">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              ${iconSvg}
+            </svg>
+          </div>
+          <h3 class="skill-card-title">${escapeHtml(group.category)}</h3>
+        </div>
+        <div class="skill-pills-wrap">
+          ${group.items.map((item) => `<span class="skill-pill">${escapeHtml(item)}</span>`).join('')}
+        </div>
+      </div>
     `;
     })
     .join('');
@@ -92,7 +129,7 @@ export function renderSkeletons(containerId = 'repos-container', count = 6) {
           <div class="skeleton-line" style="width: 55%; height: 16px;"></div>
           <div class="skeleton-line" style="width: 25%; height: 14px;"></div>
         </div>
-        <div style="space-y: 8px;">
+        <div>
           <div class="skeleton-line" style="width: 100%; margin-bottom: 8px;"></div>
           <div class="skeleton-line" style="width: 80%;"></div>
         </div>
@@ -108,7 +145,7 @@ export function renderSkeletons(containerId = 'repos-container', count = 6) {
 
 function escapeHtml(text) {
   if (!text) return '';
-  return text
+  return String(text)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')

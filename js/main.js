@@ -1,12 +1,11 @@
 /**
  * Application Bootstrap & Lifecycle Orchestrator
- * Connects particles, terminal, GitHub API, search, and filter mechanics.
  */
 
 import { initParticlesCanvas } from './particles.js';
-import { initCyberTerminal } from './terminal.js';
+import { initMobileNav } from './nav.js';
 import { fetchUserRepositories } from './github.js';
-import { renderRepositories, renderSkeletons, debounce } from './ui.js';
+import { renderRepositories, renderSkillsBento, renderSkeletons, debounce } from './ui.js';
 import { CONFIG } from './config.js';
 
 let allRepositories = [];
@@ -24,16 +23,14 @@ async function loadRepositories(forceRefresh = false) {
   try {
     const result = await fetchUserRepositories('Mahmoud-Walid1', forceRefresh);
     allRepositories = result.data;
-
-    // Filter and display
     applyFilters();
 
     if (cacheStatusEl) {
       if (result.fromCache) {
         const minsAgo = Math.floor((Date.now() - result.timestamp) / 60000);
-        cacheStatusEl.textContent = `Cached ${minsAgo}m ago (Local TTL)`;
+        cacheStatusEl.textContent = `Cached ${minsAgo}m ago`;
       } else {
-        cacheStatusEl.textContent = `Synced live from GitHub API`;
+        cacheStatusEl.textContent = 'Synced live from GitHub';
       }
     }
   } catch (err) {
@@ -57,24 +54,24 @@ async function loadRepositories(forceRefresh = false) {
 function applyFilters() {
   let filtered = [...allRepositories];
 
-  // 1. Language / Category Filter
   if (activeFilter === 'HTML/CSS') {
     filtered = filtered.filter((r) => r.language === 'HTML' || r.language === 'CSS');
   } else if (activeFilter !== 'All') {
     filtered = filtered.filter((r) => r.language === activeFilter);
   }
 
-  // 2. Search Term Filter
   if (currentSearchTerm.trim()) {
     const term = currentSearchTerm.toLowerCase();
     filtered = filtered.filter(
-      (r) => r.name.toLowerCase().includes(term) || r.description.toLowerCase().includes(term)
+      (r) =>
+        r.name.toLowerCase().includes(term) ||
+        (r.displayTitle && r.displayTitle.toLowerCase().includes(term)) ||
+        r.description.toLowerCase().includes(term)
     );
   }
 
   renderRepositories(filtered, 'repos-container');
 
-  // Update Count Badge
   const countEl = document.getElementById('repos-count');
   if (countEl) countEl.textContent = `${filtered.length} of ${allRepositories.length} repositories`;
 }
@@ -103,45 +100,14 @@ function setupFilterEvents() {
 
   const syncBtn = document.getElementById('sync-repos-btn');
   if (syncBtn) {
-    syncBtn.addEventListener('click', () => {
-      loadRepositories(true);
-    });
+    syncBtn.addEventListener('click', () => loadRepositories(true));
   }
 }
 
-function renderSkillsMatrix() {
-  const container = document.getElementById('skills-container');
-  if (!container) return;
-
-  container.innerHTML = CONFIG.skills
-    .map(
-      (cat) => `
-      <div style="background: var(--bg-surface-glass); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: var(--space-5); transition: border-color var(--duration-standard) var(--ease-enter);">
-        <h4 style="font-size: 0.875rem; font-family: var(--font-mono); font-weight: 700; color: var(--cyan-400); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: var(--space-3);">
-          ${cat.category}
-        </h4>
-        <div style="display: flex; flex-wrap: wrap; gap: var(--space-2);">
-          ${cat.items
-            .map(
-              (item) => `
-            <span style="padding: 4px 10px; background: var(--slate-800); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); font-size: 0.75rem; font-weight: 500; color: var(--slate-200);">
-              ${item}
-            </span>
-          `
-            )
-            .join('')}
-        </div>
-      </div>
-    `
-    )
-    .join('');
-}
-
-// Bootstrap
 document.addEventListener('DOMContentLoaded', () => {
   initParticlesCanvas('particle-canvas');
-  initCyberTerminal('cyber-terminal');
+  initMobileNav();
   setupFilterEvents();
-  renderSkillsMatrix();
+  renderSkillsBento(CONFIG.skills, 'skills-container');
   loadRepositories(false);
 });

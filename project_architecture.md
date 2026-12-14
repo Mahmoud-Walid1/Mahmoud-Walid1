@@ -44,25 +44,26 @@ d:\downloads\MY portoflio/
 │       └── readme.builder.js           # Dark/Light <picture> Bento layout README builder
 │
 ├── assets/                             # Visual Vector & Brand Assets (Zero-Emoji Standard)
+│   ├── avatar.jpg                      # Hero portrait showcase & OpenGraph image
 │   ├── bot-cyber.svg                   # Vector Cyber-Bot graphic
 │   ├── favicon.svg                     # Cyberpunk brand mark icon
 │   ├── bento/                          # Auto-generated Dark & Light SVG Bento cards
 │   └── ventures/                       # Founded Ventures Media
 │       ├── akeel.png                   # Akeel food tech platform brand logo
-│       └── tafra.png                   # Tafra technology acceleration platform logo
+│       └── tafra.png                   # Tafra live platform brand logo (bytafra.com)
 │
 ├── css/                                # Modular Styling System
-│   ├── tokens.css                      # Design tokens (4px scale, 100-900 ramps, easing, fonts)
-│   ├── layout.css                      # Grid container, developer profile card, terminal, projects grid & footer
-│   ├── components.css                  # Venture cards, repository cards, badges, buttons, skeletons
+│   ├── tokens.css                      # Design tokens (4px scale, 100-900 ramps, status colors, easing)
+│   ├── layout.css                      # Grid container, mobile drawer, portrait showcase card & footer
+│   ├── components.css                  # Venture cards, live/demo badges, repo cards, 2x2 skills bento
 │   └── contact.css                     # Dedicated contact layout, CSS :has() form states & channel cards
 │
 └── js/                                 # Modular Logic (Clean Architecture ES6)
-    ├── config.js                       # Social links, profile metadata & terminal dictionary
+    ├── config.js                       # Social links, profile metadata, skills & curated repo overrides
+    ├── nav.js                          # Responsive mobile navigation drawer controller
     ├── particles.js                    # Interactive cyber grid canvas background (60fps)
     ├── github.js                       # GitHub REST API client with localStorage TTL caching
-    ├── terminal.js                     # Interactive cyber terminal prompt emulator (For Devs Only)
-    ├── ui.js                           # DOM renderer, search debouncing & filter chips
+    ├── ui.js                           # DOM renderer, Live Demo badges, Bento skills & search debounce
     ├── contact.js                      # Contact form validation, WhatsApp dynamic builder, email dispatch
     └── main.js                         # Application bootstrap & lifecycle orchestrator
 ```

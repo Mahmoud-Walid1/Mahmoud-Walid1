@@ -1,10 +1,12 @@
 /**
  * GitHub REST API Client
- * Dynamic repository fetcher with localStorage TTL caching and demo extraction.
+ * Fetches public repositories with localStorage TTL caching and curated fallback descriptions.
  */
 
-const CACHE_KEY = 'vibe_github_repos_cache';
-const CACHE_TTL_MS = 45 * 60 * 1000; // 45 Minutes
+import { REPO_OVERRIDES } from './config.js';
+
+const CACHE_KEY = 'mw_github_repos_cache_v3';
+const CACHE_TTL_MS = 45 * 60 * 1000;
 
 export const LANGUAGE_COLORS = {
   JavaScript: '#f7df1e',
@@ -14,11 +16,10 @@ export const LANGUAGE_COLORS = {
   CSS: '#563d7c',
   C: '#555555',
   'C++': '#f34b7d',
-  Other: '#00f2fe',
+  Other: '#06b6d4',
 };
 
 export async function fetchUserRepositories(username = 'Mahmoud-Walid1', forceRefresh = false) {
-  // 1. Check LocalStorage Cache if not forcing refresh
   if (!forceRefresh) {
     try {
       const cached = localStorage.getItem(CACHE_KEY);
@@ -33,14 +34,11 @@ export async function fetchUserRepositories(username = 'Mahmoud-Walid1', forceRe
     }
   }
 
-  // 2. Fetch from GitHub REST API
   const url = `https://api.github.com/users/${username}/repos?sort=updated&per_page=100`;
 
   try {
     const response = await fetch(url, {
-      headers: {
-        Accept: 'application/vnd.github.v3+json',
-      },
+      headers: { Accept: 'application/vnd.github.v3+json' },
     });
 
     if (!response.ok) {
@@ -49,43 +47,37 @@ export async function fetchUserRepositories(username = 'Mahmoud-Walid1', forceRe
 
     const rawRepos = await response.json();
 
-    // 3. Process & Clean Repositories
     const processed = rawRepos
-      .filter((repo) => !repo.fork) // Exclude forks for clean portfolio showcase
-      .map((repo) => ({
-        id: repo.id,
-        name: repo.name,
-        description: repo.description || 'Modern software experiment & AI-accelerated repository.',
-        language: repo.language || 'Other',
-        stars: repo.stargazers_count || 0,
-        forks: repo.forks_count || 0,
-        url: repo.html_url,
-        homepage: repo.homepage && repo.homepage.trim().length > 0 ? repo.homepage.trim() : null,
-        updatedAt: new Date(repo.updated_at).toLocaleDateString(undefined, {
-          month: 'short',
-          day: 'numeric',
-          year: 'numeric',
-        }),
-      }));
+      .filter((repo) => !repo.fork && repo.name !== username)
+      .map((repo) => {
+        const override = REPO_OVERRIDES[repo.name];
+        return {
+          id: repo.id,
+          name: repo.name,
+          displayTitle: override?.title || repo.name.replace(/[-_]+/g, ' '),
+          description: repo.description || override?.description || 'Public engineering repository on GitHub.',
+          language: repo.language || 'Other',
+          stars: repo.stargazers_count || 0,
+          forks: repo.forks_count || 0,
+          url: repo.html_url,
+          homepage: repo.homepage && repo.homepage.trim().length > 0 ? repo.homepage.trim() : null,
+          updatedAt: new Date(repo.updated_at).toLocaleDateString(undefined, {
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric',
+          }),
+        };
+      });
 
-    // 4. Save to Cache
     try {
-      localStorage.setItem(
-        CACHE_KEY,
-        JSON.stringify({
-          timestamp: Date.now(),
-          data: processed,
-        })
-      );
+      localStorage.setItem(CACHE_KEY, JSON.stringify({ timestamp: Date.now(), data: processed }));
     } catch (e) {
       console.warn('Cache write error:', e);
     }
 
     return { data: processed, fromCache: false, timestamp: Date.now() };
   } catch (err) {
-    console.error('Failed to fetch from GitHub API, falling back to cache if available:', err);
-
-    // Fallback: try cache even if expired
+    console.error('Failed to fetch from GitHub API, checking stale cache:', err);
     try {
       const cached = localStorage.getItem(CACHE_KEY);
       if (cached) {
@@ -93,7 +85,6 @@ export async function fetchUserRepositories(username = 'Mahmoud-Walid1', forceRe
         if (data && data.length > 0) return { data, fromCache: true, isStale: true };
       }
     } catch (_) {}
-
     throw err;
   }
 }

@@ -12,6 +12,10 @@ export function renderVentureCard(venture, mode = 'dark', delayMs = 0) {
   const height = 188;
   const accent = venture.accentKey === 'orange' ? t.orange : t.cyan;
   const accentSoft = venture.accentKey === 'orange' ? t.orangeSoft : t.cyanSoft;
+  const statusAccent = venture.statusAccentKey === 'emerald' ? t.emerald : accent;
+  const statusSoft = venture.statusAccentKey === 'emerald' ? t.emeraldSoft : accentSoft;
+  const pillW = venture.badge.length <= 5 ? 72 : 100;
+  const pillX = width - 24 - pillW;
   const plateBg = venture.plateBg[mode];
   const logoUri = loadBase64Png(venture.logoPath);
   const descLines = wrapText(venture.desc, 54, 2);
@@ -39,11 +43,11 @@ export function renderVentureCard(venture, mode = 'dark', delayMs = 0) {
       <image x="34" y="28" width="104" height="38" href="${logoUri}" preserveAspectRatio="xMidYMid meet" />
 
       <!-- Status Pill -->
-      <g transform="translate(298, 22)">
-        <rect x="0" y="0" width="100" height="24" rx="12" fill="${accentSoft}" />
-        <circle cx="14" cy="12" r="4.5" fill="${accent}" opacity="0.35" style="transform-origin: 14px 12px; animation: pulseRing 2.6s ease-out infinite;" />
-        <circle cx="14" cy="12" r="2.8" fill="${accent}" />
-        <text x="24" y="15.5" font-family="${FONTS.mono}" font-size="10" font-weight="700" letter-spacing="0.06em" fill="${accent}">${escapeXml(venture.badge)}</text>
+      <g transform="translate(${pillX}, 22)">
+        <rect x="0" y="0" width="${pillW}" height="24" rx="12" fill="${statusSoft}" />
+        <circle cx="14" cy="12" r="4.5" fill="${statusAccent}" opacity="0.35" style="transform-origin: 14px 12px; animation: pulseRing 2.6s ease-out infinite;" />
+        <circle cx="14" cy="12" r="2.8" fill="${statusAccent}" />
+        <text x="24" y="15.5" font-family="${FONTS.mono}" font-size="10" font-weight="700" letter-spacing="0.06em" fill="${statusAccent}">${escapeXml(venture.badge)}</text>
       </g>
 
       <!-- Title & Description -->

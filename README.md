@@ -5,7 +5,7 @@
 <br />
 
 <p align="center">
-  <a href="https://mahmoud-walid1.github.io/Mahmoud-Walid1/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/bento/venture-tafra-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/bento/venture-tafra-light.svg"><img alt="Tafra" src="./assets/bento/venture-tafra-dark.svg" width="49.2%" /></picture></a>
+  <a href="https://bytafra.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/bento/venture-tafra-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/bento/venture-tafra-light.svg"><img alt="Tafra" src="./assets/bento/venture-tafra-dark.svg" width="49.2%" /></picture></a>
   <a href="https://mahmoud-walid1.github.io/Mahmoud-Walid1/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/bento/venture-akeel-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/bento/venture-akeel-light.svg"><img alt="Akeel" src="./assets/bento/venture-akeel-dark.svg" width="49.2%" /></picture></a>
 </p>
 

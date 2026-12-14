@@ -12,9 +12,16 @@
   --space-5: 20px;
   --space-6: 24px;
   --space-8: 32px;
+  --space-9: 36px;
   --space-10: 40px;
   --space-12: 48px;
   --space-16: 64px;
+
+  /* Semantic Status Colors */
+  --emerald-400: #34d399;
+  --emerald-500: #10b981;
+  --amber-400: #fbbf24;
+  --amber-500: #f59e0b;
 
   /* Numbered Color Scales: Cyan Accent (#00f2fe base) */
   --cyan-50: #ecfeff;

@@ -18,13 +18,14 @@ export const VENTURES = [
   {
     id: 'tafra',
     name: 'Tafra',
-    badge: 'IN R&D',
-    role: 'FOUNDER · PLATFORM',
+    badge: 'LIVE',
+    role: 'FOUNDER · BYTAFRA.COM',
     accentKey: 'cyan',
+    statusAccentKey: 'emerald',
     logoPath: 'assets/ventures/tafra.png',
     plateBg: { dark: '#070C17', light: '#0F172A' },
-    url: 'https://mahmoud-walid1.github.io/Mahmoud-Walid1/',
-    desc: 'Technology acceleration platform building modern digital infrastructure and regional services.',
+    url: 'https://bytafra.com',
+    desc: 'E-commerce platform to launch branded online stores in minutes with COD, InstaPay, Vodafone Cash & smart shipping.',
   },
   {
     id: 'akeel',
