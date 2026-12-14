@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="160" viewBox="0 0 860 160" role="img" aria-label="Core Stack &amp; 12-Week Activity Pulse">
+  <title>Core Stack &amp; 12-Week Activity Pulse</title>
+  <style>
+    
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulseRing {
+    0% { transform: scale(0.95); opacity: 0.75; }
+    70% { transform: scale(1.65); opacity: 0; }
+    100% { transform: scale(1.65); opacity: 0; }
+  }
+  @keyframes beamSweep {
+    0%, 100% { opacity: 0.35; transform: translateX(-18%); }
+    50% { opacity: 0.9; transform: translateX(18%); }
+  }
+  @keyframes barGrow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes barRise {
+    from { transform: scaleY(0); opacity: 0.25; }
+    to { transform: scaleY(1); opacity: 1; }
+  }
+  @keyframes lineDraw {
+    from { stroke-dashoffset: 600; }
+    to { stroke-dashoffset: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+
+    
+  </style>
+  
+  
+    <rect x="1" y="1" width="858" height="158" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.25" />
+
+    <text x="24" y="28" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" letter-spacing="0.08em" fill="#64748B">CORE STACK</text>
+    
+      <circle cx="28" cy="49" r="3" fill="#0891B2" />
+      <text x="38" y="52.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="0.05em" fill="#64748B">AI WORKFLOWS</text>
+      
+        <rect x="128" y="38" width="106.39999999999999" height="22" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+        <text x="181.2" y="52.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Agent Systems</text>
+      
+        <rect x="242.39999999999998" y="38" width="92.8" height="22" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+        <text x="288.79999999999995" y="52.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Antigravity</text>
+      
+        <rect x="343.2" y="38" width="58.8" height="22" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+        <text x="372.59999999999997" y="52.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Cursor</text>
+      
+        <rect x="410" y="38" width="92.8" height="22" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+        <text x="456.4" y="52.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Claude Code</text>
+      
+    
+      <circle cx="28" cy="83" r="3" fill="#4F46E5" />
+      <text x="38" y="86.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="0.05em" fill="#64748B">FRONTEND</text>
+      
+        <rect x="128" y="72" width="54" height="22" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+        <text x="155" y="86.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">React</text>
+      
+        <rect x="190" y="72" width="86" height="22" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+        <text x="233" y="86.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">TypeScript</text>
+      
+        <rect x="284" y="72" width="65.6" height="22" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+        <text x="316.8" y="86.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Next.js</text>
+      
+        <rect x="357.6" y="72" width="99.6" height="22" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+        <text x="407.40000000000003" y="86.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Tailwind CSS</text>
+      
+    
+      <circle cx="28" cy="117" r="3" fill="#059669" />
+      <text x="38" y="120.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="0.05em" fill="#64748B">BACKEND &amp; CV</text>
+      
+        <rect x="128" y="106" width="58.8" height="22" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+        <text x="157.4" y="120.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Python</text>
+      
+        <rect x="194.8" y="106" width="65.6" height="22" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+        <text x="227.60000000000002" y="120.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Node.js</text>
+      
+        <rect x="268.4" y="106" width="58.8" height="22" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+        <text x="297.79999999999995" y="120.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">OpenCV</text>
+      
+        <rect x="335.2" y="106" width="86" height="22" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+        <text x="378.2" y="120.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">PostgreSQL</text>
+      
+    
+
+    <line x1="522" y1="20" x2="522" y2="140" stroke="#E2E8F0" stroke-width="1" />
+
+    <text x="550" y="28" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" letter-spacing="0.08em" fill="#64748B">12-WEEK PULSE</text>
+    <text x="830" y="28" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0891B2">41 CONTRIBUTIONS</text>
+    
+    <line x1="550" y1="128" x2="830" y2="128" stroke="#E2E8F0" stroke-width="1" />
+    <rect x="550" y="75" width="16" height="53" rx="3" fill="#0891B2" opacity="0.84" style="transform-origin: 550px 128px; animation: barRise 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0ms both;" /><rect x="574" y="124" width="16" height="4" rx="3" fill="#E2E8F0" opacity="0.55" style="transform-origin: 574px 128px; animation: barRise 0.55s cubic-bezier(0.16, 1, 0.3, 1) 35ms both;" /><rect x="598" y="58" width="16" height="70" rx="3" fill="#0891B2" opacity="1.00" style="transform-origin: 598px 128px; animation: barRise 0.55s cubic-bezier(0.16, 1, 0.3, 1) 70ms both;" /><rect x="622" y="119" width="16" height="9" rx="3" fill="#0891B2" opacity="0.43" style="transform-origin: 622px 128px; animation: barRise 0.55s cubic-bezier(0.16, 1, 0.3, 1) 105ms both;" /><rect x="646" y="115" width="16" height="13" rx="3" fill="#0891B2" opacity="0.47" style="transform-origin: 646px 128px; animation: barRise 0.55s cubic-bezier(0.16, 1, 0.3, 1) 140ms both;" /><rect x="670" y="124" width="16" height="4" rx="3" fill="#E2E8F0" opacity="0.55" style="transform-origin: 670px 128px; animation: barRise 0.55s cubic-bezier(0.16, 1, 0.3, 1) 175ms both;" /><rect x="694" y="124" width="16" height="4" rx="3" fill="#E2E8F0" opacity="0.55" style="transform-origin: 694px 128px; animation: barRise 0.55s cubic-bezier(0.16, 1, 0.3, 1) 210ms both;" /><rect x="718" y="124" width="16" height="4" rx="3" fill="#E2E8F0" opacity="0.55" style="transform-origin: 718px 128px; animation: barRise 0.55s cubic-bezier(0.16, 1, 0.3, 1) 245ms both;" /><rect x="742" y="124" width="16" height="4" rx="3" fill="#E2E8F0" opacity="0.55" style="transform-origin: 742px 128px; animation: barRise 0.55s cubic-bezier(0.16, 1, 0.3, 1) 280ms both;" /><rect x="766" y="93" width="16" height="35" rx="3" fill="#0891B2" opacity="0.68" style="transform-origin: 766px 128px; animation: barRise 0.55s cubic-bezier(0.16, 1, 0.3, 1) 315ms both;" /><rect x="790" y="124" width="16" height="4" rx="3" fill="#E2E8F0" opacity="0.55" style="transform-origin: 790px 128px; animation: barRise 0.55s cubic-bezier(0.16, 1, 0.3, 1) 350ms both;" /><rect x="814" y="124" width="16" height="4" rx="3" fill="#E2E8F0" opacity="0.55" style="transform-origin: 814px 128px; animation: barRise 0.55s cubic-bezier(0.16, 1, 0.3, 1) 385ms both;" />
+    <polyline fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" points="558,75 582,124 606,58 630,119 654,115 678,124 702,124 726,124 750,124 774,93 798,124 822,124" stroke-dasharray="600" style="animation: lineDraw 1.2s ease-out forwards;" />
+    <text x="550" y="144" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#64748B">12 WEEKS AGO</text>
+    <text x="830" y="144" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#64748B">THIS WEEK</text>
+  
+  
+</svg>

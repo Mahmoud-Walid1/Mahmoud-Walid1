@@ -15,13 +15,38 @@
 d:\downloads\MY portoflio/
 │
 ├── project_architecture.md             # Continuous context index & file mapping
+├── package.json                        # Node.js ESM configuration for profile-engine
 ├── index.html                          # Main developer portfolio & founded ventures root
 ├── contact.html                        # Dedicated contact hub, direct channels & message dispatch
-├── README.md                           # GitHub profile README with live telemetry & ventures
+├── README.md                           # Auto-generated Bento Grid GitHub profile README
+│
+├── .github/workflows/
+│   └── update-profile.yml              # Scheduled (12h) workflow to regenerate Bento SVGs & README
+│
+├── profile-engine/                     # Clean Architecture Node.js SVG & README Generator
+│   ├── index.js                        # Orchestrator entrypoint (`npm run generate`)
+│   ├── config/
+│   │   ├── tokens.js                   # Dark & Light semantic color tokens, spacing, radii, fonts
+│   │   └── profile.config.js           # Identity, ventures, curated repo metadata, stack, contacts
+│   ├── services/
+│   │   ├── github.service.js           # Public-only GitHub GraphQL telemetry + REST fallback
+│   │   └── metrics.service.js          # Top languages, 12-week pulse, featured repo scoring
+│   ├── svg/
+│   │   ├── primitives.js               # XML-safe wrapper, word wrapping, keyframes, base64 loader
+│   │   └── icons.js                    # Lucide-style inline SVG vector icon paths
+│   ├── cards/
+│   │   ├── hero.card.js                # 860x216 Hero overview + KPI tiles + language bar
+│   │   ├── venture.card.js             # 422x188 Tafra & Akeel venture cards
+│   │   ├── project.card.js             # 422x142 Featured project cards
+│   │   ├── stack-activity.card.js      # 860x160 Core stack pills + 12-week animated pulse chart
+│   │   └── contact-pill.card.js        # 162x46 Clickable connect dock pills
+│   └── builders/
+│       └── readme.builder.js           # Dark/Light <picture> Bento layout README builder
 │
 ├── assets/                             # Visual Vector & Brand Assets (Zero-Emoji Standard)
 │   ├── bot-cyber.svg                   # Vector Cyber-Bot graphic
 │   ├── favicon.svg                     # Cyberpunk brand mark icon
+│   ├── bento/                          # Auto-generated Dark & Light SVG Bento cards
 │   └── ventures/                       # Founded Ventures Media
 │       ├── akeel.png                   # Akeel food tech platform brand logo
 │       └── tafra.png                   # Tafra technology acceleration platform logo
